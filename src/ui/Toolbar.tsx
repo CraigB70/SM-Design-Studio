@@ -21,12 +21,14 @@ import { useState } from 'react';
 import { FabricationCheck } from './FabricationCheck';
 import { RainwaterDesigner } from './RainwaterDesigner';
 import { FlatPatternStudio } from './FlatPatternStudio';
+import { RainwaterFittingsStudio } from './RainwaterFittingsStudio';
 import { FabricationDrawingStudio } from './FabricationDrawingStudio';
 
 export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
   const [checkOpen, setCheckOpen] = useState(false);
   const [rainwaterOpen, setRainwaterOpen] = useState(false);
   const [flatPatternOpen, setFlatPatternOpen] = useState(false);
+  const [fittingsOpen, setFittingsOpen] = useState(false);
   const [drawingOpen, setDrawingOpen] = useState(false);
   const productKind = useAppStore((s) => s.productKind);
   const setProductKind = useAppStore((s) => s.setProductKind);
@@ -139,6 +141,10 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
         <Droplets size={17} />
       </button>
 
+      <button onClick={() => setFittingsOpen(true)} className={clsx(btn, 'text-cyan-300 hover:text-white')} title="Rainheads, downpipes, offsets and elbows" aria-label="Rainwater fittings studio">
+        <Waves size={17} />
+      </button>
+
       <button onClick={() => setDrawingOpen(true)} className={clsx(btn, 'text-emerald-300 hover:text-white')} title="Dimensioned fabrication drawing studio" aria-label="Fabrication drawing studio">
         <Ruler size={17} />
       </button>
@@ -202,6 +208,7 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
     {checkOpen && productKind === 'flashing' && <FabricationCheck onClose={() => setCheckOpen(false)} />}
     {rainwaterOpen && <RainwaterDesigner onClose={() => setRainwaterOpen(false)} />}
     {flatPatternOpen && <FlatPatternStudio onClose={() => setFlatPatternOpen(false)} />}
+    {fittingsOpen && <RainwaterFittingsStudio onClose={() => setFittingsOpen(false)} />}
     {drawingOpen && <FabricationDrawingStudio onClose={() => setDrawingOpen(false)} />}
     </>
   );
