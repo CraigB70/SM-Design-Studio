@@ -42,6 +42,23 @@ MIT
 The check sheet is a planning aid only. Confirm machine capacity, material data, bend allowances, pricing and job-specific requirements before manufacture. The existing design calculations and presets have not been independently certified.
 
 
+## Version 1.4.0 — Rainwater Goods Designer
+
+Adds a Rainwater Goods Designer panel for preliminary box-gutter, sump and rainhead sizing. Enter nominal dimensions, quantity and sheet thickness to produce an indicative developed-width, sheet-area and mass summary, with CSV export. The panel includes a conceptual section preview.
+
+**Engineering limitation:** this tool is an early-stage estimating aid only. It does not validate hydraulic capacity, falls, structural support, bracket spacing, seam/corner/end details, bend allowances or fabrication tolerances. Verify all dimensions and design requirements before manufacture or installation.
+
+## Version 1.5.0 — Tapered Sump & External Bracket Concepts
+
+Extends the Rainwater Goods Designer with two additional product concepts:
+
+- **Tapered sump:** top width, top depth, height and square-outlet input, with an indicative four-panel hopper development estimate.
+- **External bracket:** support width, leg depth, fixing flange, fold allowance estimate, strip length and quantity inputs, with an indicative strip blank and material estimate.
+- The CSV schedule now includes the calculation basis and product-specific limitations.
+
+**Engineering limitation:** these additions are concept estimators, not validated fabrication patterns or structural designs. Tapered sump estimates assume a simplified four-sided hopper with equal outlet reduction in both directions. Bracket estimates do not assess load capacity, fixing design, stiffeners, hole placement, fold radii or support spacing. Verify geometry and engineering requirements before manufacture or installation.
+
+
 ## Version 1.6.0 — 2D Flat Pattern Studio
 
 This release adds a toolbar-accessible Flat Pattern Studio for open box-gutter blanks and custom straight-leg profiles. Enter leg dimensions, material thickness, inside bend radius, K-factor, pattern length and quantity. The tool calculates an indicative developed width using a 90-degree bend allowance for each transition and exports a DXF (cut perimeter and fold guide lines) or SVG preview.

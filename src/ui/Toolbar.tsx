@@ -19,11 +19,13 @@ import { useAppStore } from '../store/useAppStore';
 import clsx from 'clsx';
 import { useState } from 'react';
 import { FabricationCheck } from './FabricationCheck';
+import { RainwaterDesigner } from './RainwaterDesigner';
 import { FlatPatternStudio } from './FlatPatternStudio';
 import { FabricationDrawingStudio } from './FabricationDrawingStudio';
 
 export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
   const [checkOpen, setCheckOpen] = useState(false);
+  const [rainwaterOpen, setRainwaterOpen] = useState(false);
   const [flatPatternOpen, setFlatPatternOpen] = useState(false);
   const [drawingOpen, setDrawingOpen] = useState(false);
   const productKind = useAppStore((s) => s.productKind);
@@ -133,6 +135,10 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
         <Scissors size={17} />
       </button>
 
+      <button onClick={() => setRainwaterOpen(true)} className={clsx(btn, 'text-cyan-300 hover:text-white')} title="Gutters, sumps and brackets" aria-label="Gutters, sumps and brackets">
+        <Droplets size={17} />
+      </button>
+
       <button onClick={() => setDrawingOpen(true)} className={clsx(btn, 'text-emerald-300 hover:text-white')} title="Dimensioned fabrication drawing studio" aria-label="Fabrication drawing studio">
         <Ruler size={17} />
       </button>
@@ -194,6 +200,7 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
       </button>
     </header>
     {checkOpen && productKind === 'flashing' && <FabricationCheck onClose={() => setCheckOpen(false)} />}
+    {rainwaterOpen && <RainwaterDesigner onClose={() => setRainwaterOpen(false)} />}
     {flatPatternOpen && <FlatPatternStudio onClose={() => setFlatPatternOpen(false)} />}
     {drawingOpen && <FabricationDrawingStudio onClose={() => setDrawingOpen(false)} />}
     </>
