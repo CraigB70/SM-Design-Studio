@@ -18,8 +18,10 @@ import {
 import { useAppStore } from '../store/useAppStore';
 import clsx from 'clsx';
 import { useState } from 'react';
+import { FabricationCheck } from './FabricationCheck';
 
 export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
+  const [checkOpen, setCheckOpen] = useState(false);
   const productKind = useAppStore((s) => s.productKind);
   const setProductKind = useAppStore((s) => s.setProductKind);
   const undo = useAppStore((s) => s.undo);
@@ -123,6 +125,12 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
         </button>
       </div>
 
+      {productKind === 'flashing' && (
+        <button onClick={() => setCheckOpen(true)} className={clsx(btn, 'text-sky-300 hover:text-white')} title="Fabrication check sheet" aria-label="Fabrication check">
+          <ClipboardCheck size={17} />
+        </button>
+      )}
+
       <div className="flex-1" />
 
       <button
@@ -173,6 +181,7 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
         <Redo2 size={17} />
       </button>
     </header>
+    {checkOpen && productKind === 'flashing' && <FabricationCheck onClose={() => setCheckOpen(false)} />}
     </>
   );
 }
