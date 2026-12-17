@@ -65,3 +65,6 @@ This release adds a toolbar-accessible Flat Pattern Studio for open box-gutter b
 
 **Important:** Dimensions are interpreted as straight tangent lengths. This is a layout aid, not a validated fabrication pattern or press-brake program. Verify bend data, tooling, corner reliefs, seams, grain direction and final dimensions with the actual material and machine before production.
 
+## Version 1.9.0 — Sheet Nesting Studio
+
+Open the new stacked-sheets icon in the top toolbar to create a preliminary rectangular blank layout. Set stock sheet size, thickness, edge margin and part spacing; add blank sizes and quantities; allow 90° rotation where suitable; then export a DXF layout or CSV parts list. The nesting method is a shelf-packing estimate, not an optimisation engine. Review the release notes and validate every layout before cutting.

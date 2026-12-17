@@ -23,6 +23,7 @@ import { RainwaterDesigner } from './RainwaterDesigner';
 import { FlatPatternStudio } from './FlatPatternStudio';
 import { RainwaterFittingsStudio } from './RainwaterFittingsStudio';
 import { FabricationDrawingStudio } from './FabricationDrawingStudio';
+import { SheetNestingStudio } from './SheetNestingStudio';
 
 export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
   const [checkOpen, setCheckOpen] = useState(false);
@@ -30,6 +31,7 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
   const [flatPatternOpen, setFlatPatternOpen] = useState(false);
   const [fittingsOpen, setFittingsOpen] = useState(false);
   const [drawingOpen, setDrawingOpen] = useState(false);
+  const [nestingOpen, setNestingOpen] = useState(false);
   const productKind = useAppStore((s) => s.productKind);
   const setProductKind = useAppStore((s) => s.setProductKind);
   const undo = useAppStore((s) => s.undo);
@@ -145,6 +147,10 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
         <Waves size={17} />
       </button>
 
+      <button onClick={() => setNestingOpen(true)} className={clsx(btn, 'text-violet-300 hover:text-white')} title="Sheet nesting studio" aria-label="Sheet nesting studio">
+        <Layers size={17} />
+      </button>
+
       <button onClick={() => setDrawingOpen(true)} className={clsx(btn, 'text-emerald-300 hover:text-white')} title="Dimensioned fabrication drawing studio" aria-label="Fabrication drawing studio">
         <Ruler size={17} />
       </button>
@@ -210,6 +216,7 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
     {flatPatternOpen && <FlatPatternStudio onClose={() => setFlatPatternOpen(false)} />}
     {fittingsOpen && <RainwaterFittingsStudio onClose={() => setFittingsOpen(false)} />}
     {drawingOpen && <FabricationDrawingStudio onClose={() => setDrawingOpen(false)} />}
+    {nestingOpen && <SheetNestingStudio onClose={() => setNestingOpen(false)} />}
     </>
   );
 }
