@@ -24,6 +24,7 @@ import { FlatPatternStudio } from './FlatPatternStudio';
 import { RainwaterFittingsStudio } from './RainwaterFittingsStudio';
 import { FabricationDrawingStudio } from './FabricationDrawingStudio';
 import { SheetNestingStudio } from './SheetNestingStudio';
+import { ProDesignStudio } from './ProDesignStudio';
 
 export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
   const [checkOpen, setCheckOpen] = useState(false);
@@ -32,6 +33,7 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
   const [fittingsOpen, setFittingsOpen] = useState(false);
   const [drawingOpen, setDrawingOpen] = useState(false);
   const [nestingOpen, setNestingOpen] = useState(false);
+  const [proStudioOpen, setProStudioOpen] = useState(false);
   const productKind = useAppStore((s) => s.productKind);
   const setProductKind = useAppStore((s) => s.setProductKind);
   const undo = useAppStore((s) => s.undo);
@@ -151,6 +153,10 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
         <Layers size={17} />
       </button>
 
+      <button onClick={() => setProStudioOpen(true)} className={clsx(btn, 'text-violet-300 hover:text-white')} title="Professional design studio" aria-label="Professional design studio">
+        <Sparkles size={17} />
+      </button>
+
       <button onClick={() => setDrawingOpen(true)} className={clsx(btn, 'text-emerald-300 hover:text-white')} title="Dimensioned fabrication drawing studio" aria-label="Fabrication drawing studio">
         <Ruler size={17} />
       </button>
@@ -217,6 +223,7 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
     {fittingsOpen && <RainwaterFittingsStudio onClose={() => setFittingsOpen(false)} />}
     {drawingOpen && <FabricationDrawingStudio onClose={() => setDrawingOpen(false)} />}
     {nestingOpen && <SheetNestingStudio onClose={() => setNestingOpen(false)} />}
+    {proStudioOpen && <ProDesignStudio onClose={() => setProStudioOpen(false)} />}
     </>
   );
 }
