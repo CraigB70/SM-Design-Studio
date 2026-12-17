@@ -23,8 +23,12 @@ Browser tool for **flashings / trims** (primary) and **tile / shingle panels**.
 ```bash
 npm install
 npm run dev
-npm run build   # → dist/ for Netlify
+npm run build   # creates dist/ for deployment
 ```
+
+## Deploy to GitHub Pages
+
+In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow builds the Vite app and deploys `dist/` whenever `main` is updated.
 
 ## License
 
