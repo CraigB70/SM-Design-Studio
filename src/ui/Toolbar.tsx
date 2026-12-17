@@ -19,10 +19,12 @@ import { useAppStore } from '../store/useAppStore';
 import clsx from 'clsx';
 import { useState } from 'react';
 import { FabricationCheck } from './FabricationCheck';
+import { FlatPatternStudio } from './FlatPatternStudio';
 import { FabricationDrawingStudio } from './FabricationDrawingStudio';
 
 export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
   const [checkOpen, setCheckOpen] = useState(false);
+  const [flatPatternOpen, setFlatPatternOpen] = useState(false);
   const [drawingOpen, setDrawingOpen] = useState(false);
   const productKind = useAppStore((s) => s.productKind);
   const setProductKind = useAppStore((s) => s.setProductKind);
@@ -127,6 +129,10 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
         </button>
       </div>
 
+      <button onClick={() => setFlatPatternOpen(true)} className={clsx(btn, 'text-sky-300 hover:text-white')} title="2D flat pattern studio" aria-label="2D flat pattern studio">
+        <Scissors size={17} />
+      </button>
+
       <button onClick={() => setDrawingOpen(true)} className={clsx(btn, 'text-emerald-300 hover:text-white')} title="Dimensioned fabrication drawing studio" aria-label="Fabrication drawing studio">
         <Ruler size={17} />
       </button>
@@ -188,6 +194,7 @@ export function Toolbar({ isMobile = false }: { isMobile?: boolean }) {
       </button>
     </header>
     {checkOpen && productKind === 'flashing' && <FabricationCheck onClose={() => setCheckOpen(false)} />}
+    {flatPatternOpen && <FlatPatternStudio onClose={() => setFlatPatternOpen(false)} />}
     {drawingOpen && <FabricationDrawingStudio onClose={() => setDrawingOpen(false)} />}
     </>
   );

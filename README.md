@@ -42,3 +42,9 @@ MIT
 The check sheet is a planning aid only. Confirm machine capacity, material data, bend allowances, pricing and job-specific requirements before manufacture. The existing design calculations and presets have not been independently certified.
 
 
+## Version 1.6.0 — 2D Flat Pattern Studio
+
+This release adds a toolbar-accessible Flat Pattern Studio for open box-gutter blanks and custom straight-leg profiles. Enter leg dimensions, material thickness, inside bend radius, K-factor, pattern length and quantity. The tool calculates an indicative developed width using a 90-degree bend allowance for each transition and exports a DXF (cut perimeter and fold guide lines) or SVG preview.
+
+**Important:** Dimensions are interpreted as straight tangent lengths. This is a layout aid, not a validated fabrication pattern or press-brake program. Verify bend data, tooling, corner reliefs, seams, grain direction and final dimensions with the actual material and machine before production.
+
